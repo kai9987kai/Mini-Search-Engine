@@ -1,0 +1,7 @@
+Web Development Notes
+
+Frontend search interfaces should be fast, readable, and keyboard friendly. A search box, clear result titles, and useful snippets matter more than decorative UI elements.
+
+On the backend, expose a simple JSON API endpoint like /api/search?q=query so the frontend can render results dynamically.
+
+Performance improves when indexing happens before serving traffic. Query-time work should mostly be ranking and snippet generation.

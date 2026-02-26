@@ -1,0 +1,5 @@
+Cloud Computing for Small Apps
+
+Deploying a search service to the cloud requires thinking about storage, compute cost, and latency. If you crawl the web, you also need rate limiting and robots.txt compliance.
+
+For a local-first search engine, keep the index on disk and load it at startup. For larger systems, store index shards or use managed search infrastructure.

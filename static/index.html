@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Local Search Engine</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <main class="app-shell">
+    <header class="hero">
+      <p class="eyebrow">MINI SEARCH ENGINE</p>
+      <h1>Search your local corpus (and optionally crawled pages)</h1>
+      <p class="subtext">BM25-ranked results, snippets, and a lightweight Python backend.</p>
+    </header>
+
+    <form id="search-form" class="search-panel" autocomplete="off">
+      <label for="search-input" class="sr-only">Search query</label>
+      <input
+        id="search-input"
+        name="q"
+        type="search"
+        list="search-suggestions"
+        placeholder="Try: ranking algorithm, cloud deployment, python"
+        autofocus
+      />
+      <button type="submit">Search</button>
+    </form>
+    <datalist id="search-suggestions"></datalist>
+
+    <section class="controls" aria-label="Search options">
+      <label>
+        Source
+        <select id="source-filter">
+          <option value="all">All</option>
+          <option value="local">Local</option>
+          <option value="web">Web</option>
+        </select>
+      </label>
+      <label>
+        Sort
+        <select id="sort-order">
+          <option value="relevance">Relevance</option>
+          <option value="title">Title (A-Z)</option>
+          <option value="source">Source Kind</option>
+        </select>
+      </label>
+      <label>
+        Per page
+        <select id="page-size">
+          <option value="5">5</option>
+          <option value="12" selected>12</option>
+          <option value="20">20</option>
+        </select>
+      </label>
+    </section>
+
+    <p class="query-help">
+      Query syntax: <code>"exact phrase"</code>, <code>+required</code>, <code>-exclude</code>
+    </p>
+
+    <section class="meta-row" aria-live="polite">
+      <div id="status">Loading index stats...</div>
+      <div id="hint">Press <kbd>/</kbd> to focus</div>
+    </section>
+
+    <section id="results" class="results" aria-live="polite" aria-busy="false"></section>
+    <nav id="pager" class="pager" aria-label="Search results pages" hidden>
+      <button id="prev-page" type="button">Previous</button>
+      <div id="page-label">Page 1</div>
+      <button id="next-page" type="button">Next</button>
+    </nav>
+  </main>
+
+  <template id="result-template">
+    <article class="result-card">
+      <div class="result-top">
+        <a class="result-title" target="_blank" rel="noopener noreferrer"></a>
+        <span class="result-score"></span>
+      </div>
+      <div class="result-location"></div>
+      <p class="result-snippet"></p>
+      <div class="result-tags">
+        <span class="result-kind"></span>
+        <span class="result-title-hit" hidden>title match</span>
+        <span class="result-phrase-hit" hidden>phrase match</span>
+      </div>
+    </article>
+  </template>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
